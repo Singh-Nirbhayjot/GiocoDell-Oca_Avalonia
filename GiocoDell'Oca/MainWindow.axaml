@@ -1,0 +1,51 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="GiocoDell_Oca.MainWindow"
+         Width="1050" Height="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F4F6">
+
+    <Grid ColumnDefinitions="*, 340" Margin="15">
+        
+        <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="10" BoxShadow="0 4 10 #20000000">
+            <Grid Name="GridTabellone" RowDefinitions="Auto, *">
+                <TextBlock Text="TABELLONE DI GIOCO (1 - 63)" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                
+                <UniformGrid Grid.Row="1" Name="UniformTabellone" Rows="7" Columns="9" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="15" Margin="15,0,0,0" BoxShadow="0 4 10 #20000000">
+            <Grid RowDefinitions="Auto, Auto, Auto, *, Auto">
+                
+                <Border Grid.Row="0" Name="BrdTurno" Background="#FFEAEA" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                    <StackPanel Spacing="4">
+                        <TextBlock Name="TxtTurno" Text="TURNO: Giocatore 1" FontWeight="Bold" FontSize="16" Foreground="#D32F2F" HorizontalAlignment="Center"/>
+                        <TextBlock Name="TxtPosizioni" Text="G1: Casella 0 | G2: Casella 0" FontSize="12" HorizontalAlignment="Center" Foreground="#555"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="1" Spacing="8" Margin="0,5,0,15">
+                    <TextBlock Name="TxtDadi" Text="Dadi: - + - = -" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    <Button Name="BtnLancia" Content="🎲 Lancia i Dadi" Height="45" FontSize="16" FontWeight="Bold"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                            Background="#2E7D32" Foreground="White" Click="BtnLancia_Click"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="2" Text="Cronologia Eventi:" FontWeight="Bold" FontSize="13" Margin="0,0,0,5"/>
+
+                <Border Grid.Row="3" Background="#F9F9F9" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4">
+                    <ScrollViewer Name="ScrollLog">
+                        <StackPanel Name="PnlLog" Margin="8"/>
+                    </ScrollViewer>
+                </Border>
+
+                <Button Grid.Row="4" Name="BtnRiavvia" Content="Ricomincia Partita" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" Margin="0,10,0,0" Click="BtnRiavvia_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
